@@ -1,23 +1,21 @@
 # Basic Registration System
 
 ## About the Project
-Basic Registration System is a web-based application developed to allow users to register by submitting their personal details through a registration form.
+Basic Registration System is a simple web-based application that allows users to register by entering their name, email address, and phone number. It validates the input and stores user details in a database using a Python Flask backend.
 
 ## Features
-- User Registration Form
+- User Registration
 - Input Validation
-- User Details Submission
+- Duplicate Email and Phone Checking
 - Database Connectivity
+- Registration Confirmation Messages
 
 ## Technologies Used
 - HTML
 - CSS
 - JavaScript
 - Python (Flask)
-- MySQL / TiDB 
+- MySQL / TiDB
 
 ## Live Demo
 https://a-basic-registration-form.netlify.app/
-
-## Source Code
-The complete source code is available in this repository.

@@ -1,3 +1,4 @@
+
 const form = document.getElementById("registerForm");
 
 let formData = {};
@@ -15,7 +16,7 @@ form.addEventListener("submit", function(e){
         return;
     }
 
-    if(phone.length !== 10 || isNaN(phone)){
+    if(phone.length !== 10 || !/^[0-9]{10}$/.test(phone)){
         showError("Please enter a valid 10-digit phone number.");
         return;
     }
@@ -30,9 +31,13 @@ form.addEventListener("submit", function(e){
 
 });
 
+
 function closeConfirm(){
+
     document.getElementById("confirmPopup").style.display = "none";
+
 }
+
 
 function confirmRegister(){
 
@@ -87,11 +92,13 @@ function confirmRegister(){
 
 }
 
+
 function closeSuccess(){
 
     document.getElementById("successPopup").style.display="none";
 
 }
+
 
 function showError(message){
 
@@ -100,6 +107,7 @@ function showError(message){
     document.getElementById("errorPopup").style.display="flex";
 
 }
+
 
 function closeError(){
 

@@ -3,128 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Basic Registration Form</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
-<div class="container">
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
 
-    <h2>A Basic Registration Form</h2>
+    <div class="container">
 
-    <form id="registerForm">
+        <div class="form-header">
 
-        <input
-            type="text"
-            id="name"
-            placeholder="Full Name"
-            required
-        >
+            <div class="logo">
+                <i class="fa-solid fa-user-plus"></i>
+            </div>
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Email Address"
-            required
-        >
+            <h2>Create Your Account</h2>
 
-        <input
-            type="text"
-            id="phone"
-            placeholder="Phone Number"
-            maxlength="10"
-            required
-        >
+            <p>Fill in your details to get started</p>
 
-        <button type="submit">
-            Submit
-        </button>
+        </div>
 
-    </form>
+        <form id="registerForm">
 
-</div>
+            <div class="input-group">
 
-<!-- Confirmation Popup -->
+                <label for="name">Full Name</label>
 
-<div class="popup" id="confirmPopup">
+                <div class="input-box">
+                    <i class="fa-solid fa-user"></i>
 
-    <div class="popup-box">
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
 
-        <h3>Confirm Registration</h3>
+            </div>
 
-        <p>
-            Do you want to submit this registration?
-        </p>
+            <div class="input-group">
 
-        <div class="popup-buttons">
+                <label for="email">Email Address</label>
 
-            <button class="cancel" onclick="closeConfirm()">
-                Cancel
+                <div class="input-box">
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="input-group">
+
+                <label for="phone">Phone Number</label>
+
+                <div class="input-box">
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        placeholder="Enter 10-digit phone number"
+                        maxlength="10"
+                        inputmode="numeric"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit" class="submit-btn">
+
+                Create Account
+
+                <i class="fa-solid fa-arrow-right"></i>
+
             </button>
 
-            <button onclick="confirmRegister()">
-                Confirm
+        </form>
+
+        <div class="form-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            Your information is safe and secure
+        </div>
+
+    </div>
+
+
+    <!-- Confirmation Popup -->
+
+    <div class="popup" id="confirmPopup">
+
+        <div class="popup-box">
+
+            <div class="popup-icon">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+
+            <h3>Confirm Registration</h3>
+
+            <p>Do you want to submit this registration?</p>
+
+            <div class="popup-buttons">
+
+                <button class="cancel" onclick="closeConfirm()">
+                    Cancel
+                </button>
+
+                <button onclick="confirmRegister()">
+                    Confirm
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Loading Popup -->
+
+    <div class="popup" id="loadingPopup">
+
+        <div class="popup-box">
+
+            <div class="loader"></div>
+
+            <h3>Processing...</h3>
+
+            <p>Please wait while we submit your registration.</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Success Popup -->
+
+    <div class="popup" id="successPopup">
+
+        <div class="popup-box">
+
+            <div class="popup-icon success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3>Registration Successful!</h3>
+
+            <p>Your registration has been submitted successfully.</p>
+
+            <button onclick="closeSuccess()">
+                Continue
             </button>
 
         </div>
 
     </div>
 
-</div>
 
-<!-- Loading Popup -->
+    <!-- Error Popup -->
 
-<div class="popup" id="loadingPopup">
+    <div class="popup" id="errorPopup">
 
-    <div class="popup-box">
+        <div class="popup-box">
 
-        <h3>Processing...</h3>
+            <div class="popup-icon error-icon">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
 
-        <div class="loader"></div>
+            <h3>Something Went Wrong</h3>
 
-        <p>Please wait...</p>
+            <p id="errorMessage"></p>
 
-    </div>
+            <button onclick="closeError()">
+                Try Again
+            </button>
 
-</div>
-
-<!-- Success Popup -->
-
-<div class="popup" id="successPopup">
-
-    <div class="popup-box">
-
-        <h3>Success</h3>
-
-        <p>Registration Submitted Successfully.</p>
-
-        <button onclick="closeSuccess()">
-            OK
-        </button>
+        </div>
 
     </div>
 
-</div>
 
-<!-- Error Popup -->
-
-<div class="popup" id="errorPopup">
-
-    <div class="popup-box">
-
-        <h3>Error</h3>
-
-        <p id="errorMessage"></p>
-
-        <button onclick="closeError()">
-            OK
-        </button>
-
-    </div>
-
-</div>
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
